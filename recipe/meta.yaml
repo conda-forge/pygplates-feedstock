@@ -5,7 +5,7 @@
 # directory's README.md says why the recipe is the way it is. The version must be set ABOVE
 # 'package:' - Jinja runs set statements in document order. (No Jinja delimiters in comments:
 # the conda-forge linter renders them.)
-{% set version = "1.1.0rc1" %}
+{% set version = "1.1.0rc2" %}
 
 package:
   name: {{ name|lower }}
@@ -13,7 +13,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 9a32ed9fddb4ef88f451b1fc4dd0a7fcf817c8558d38200442b4a9e8d83428e7
+  sha256: 40b693c78c4b1a97da083339585753a55f0209ba3ae3c1e3066890e847ee8b8c
 
 build:
   number: 0
@@ -76,9 +76,10 @@ requirements:
 test:
   source_files:
     - pygplates/test
-    # Inputs a test reads from outside pygplates/test, as in 'test-sources' in pyproject.toml.
-    - src/unit-test/data/polygon-overlay/inconsistent.txt  # test_partition_error
     - cmake/check_linkage.py
+    # Inputs a test reads from outside pygplates/test. Keep them in step with 'test-sources' in
+    # pyproject.toml: the CI build-and-test runs use the full checkout, so they never miss one.
+    - src/unit-test/data/polygon-overlay/inconsistent.txt  # test_partition_error
   requires:
     # check_linkage.py lists dependencies with readelf on Linux (unprefixed, from 'binutils').
     - binutils  # [linux]
@@ -100,7 +101,7 @@ about:
   license: GPL-2.0-only
   license_family: GPL
   license_file: COPYING
-  doc_url: https://www.gplates.org/docs/pygplates/index.html
+  doc_url: https://gplates.github.io/GPlates/pygplates/stable/
   dev_url: https://github.com/GPlates/GPlates
 
 extra:
