@@ -1,5 +1,5 @@
 {% set name = "pygplates" %}
-{% set version = "1.0.0" %}
+{% set version = "1.1.0" %}
 
 package:
   name: {{ name|lower }}
@@ -7,14 +7,14 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: 620a130eb1cdc042868d2e1251596b2edb6e1ce1596fabe1de38962190499320
+  sha256: 292ebcbde3d788c64c6930dc2cb7065e74904f6077f3930e44d75cc684268bbf
   patches:
     - patches/fix-gdal-3.13-compile-error.patch
     - patches/fix-boost-1.89-cmake-error.patch
     - patches/fix-clang-21-compile-error.patch
 
 build:
-  number: 12
+  number: 0
 
 requirements:
   build:
